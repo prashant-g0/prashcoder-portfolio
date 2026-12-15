@@ -2,7 +2,7 @@ export const contact = {
   name: "Prashant Gupta",
   email: "mail.prashantg0@gmail.com",
   resumeLink:
-    "https://urllio.vercel.app/FZA39J",
+    "https://drive.google.com/file/d/1kqI8SVGkYgQmiE7vFaarNEHvCHtRWoYY/view?usp=drive_link",
   location: {
     city: "Mumbai",
     state: "Maharashtra",
