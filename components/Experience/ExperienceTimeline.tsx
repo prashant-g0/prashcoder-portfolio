@@ -3,15 +3,12 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { workExperiences, type WorkExperience } from "@/data/prash/work";
-import {
-  achievements,
-  education,
-  professionalDetails,
-} from "@/data/prash/about";
 import Modal from "@/components/UI/Modal";
 import Reveal from "@/components/UI/Reveal";
 import CodingProfiles from "@/components/Profiles/CodingProfiles";
 import Certifications from "@/components/Experience/Certifications";
+import JourneyTimeline from "@/components/Experience/JourneyTimeline";
+import StackGlobe from "@/components/Experience/StackGlobe";
 
 export default function ExperienceTimeline() {
   const [selected, setSelected] = useState<WorkExperience | null>(null);
@@ -61,66 +58,8 @@ export default function ExperienceTimeline() {
       </div>
 
       <Certifications />
-
-      <div className="portfolio-detail-grid">
-        <Reveal mode="up" className="education-panel">
-          <div id="about">
-            <p className="eyebrow">Education</p>
-            <div className="education-list">
-              {education.map((item) => (
-                <article key={item.id}>
-                  <span className="education-date">
-                    {item.StartYear}-{item.EndYear}
-                  </span>
-                  <div>
-                    <h3>{item.Institution}</h3>
-                    <p>{item.Degree}</p>
-                    <small>
-                      {item.FieldOfStudy} / {item.Grade}
-                    </small>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal mode="up" delay={70} className="skills-panel">
-          <div id="skills">
-            <p className="eyebrow">Technical range</p>
-            <div className="skill-columns">
-              {Object.entries(professionalDetails.techStack).map(
-                ([group, values], index) => (
-                  <Reveal mode="left" delay={index * 45} key={group}>
-                    <div className="skill-group">
-                      <h3>{group.replace(/([A-Z])/g, " $1")}</h3>
-                      <p>{values.join(" / ")}</p>
-                    </div>
-                  </Reveal>
-                ),
-              )}
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal mode="up" delay={140} className="achievements-panel">
-          <div id="achievements">
-            <p className="eyebrow">Achievements</p>
-            <div className="achievement-list">
-              {achievements.map((achievement, index) => (
-                <article
-                  className={index === 0 ? "achievement-featured" : ""}
-                  key={achievement.id}
-                >
-                  <span>{achievement.position}</span>
-                  <h3>{achievement.eventTitle}</h3>
-                  <p>{achievement.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-      </div>
+      <JourneyTimeline />
+      <StackGlobe />
 
       <Modal
         open={Boolean(selected)}
