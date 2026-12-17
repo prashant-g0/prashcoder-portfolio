@@ -90,8 +90,10 @@ export default function Gallery({ entries }: GalleryProps) {
 
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "ArrowLeft") {
+        event.preventDefault();
         setImageIndex((current) => (current - 1 + media.length) % media.length);
       } else if (event.key === "ArrowRight") {
+        event.preventDefault();
         setImageIndex((current) => (current + 1) % media.length);
       }
     };
