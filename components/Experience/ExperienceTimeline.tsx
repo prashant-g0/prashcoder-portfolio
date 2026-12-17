@@ -61,6 +61,7 @@ export default function ExperienceTimeline() {
       </div>
 
       <Certifications />
+
       <div className="portfolio-detail-grid">
         <Reveal mode="up" className="education-panel">
           <div id="about">

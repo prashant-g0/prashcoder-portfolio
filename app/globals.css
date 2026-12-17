@@ -999,6 +999,11 @@ button.project-entry {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+[data-theme="dark"] .social-tooltip {
+  border: 1px solid #d8dad4;
+  background: #fff;
+  color: #111;
+}
 
 .get-card-button {
   position: relative;

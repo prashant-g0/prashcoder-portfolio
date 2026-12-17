@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Download, Maximize2, Minimize2 } from "lucide-react";
 import { PointerEvent, useEffect, useRef, useState } from "react";
+import { useDialogFocus } from "@/components/UI/Modal";
 
 export default function PersonalCard() {
   const normalRef = useRef<HTMLDivElement>(null);
@@ -17,20 +18,7 @@ export default function PersonalCard() {
   const [transform, setTransform] = useState("rotateX(4deg) rotateY(-7deg)");
   const [highlight, setHighlight] = useState("35% 20%");
   const [downloadStarted, setDownloadStarted] = useState(false);
-
-  useEffect(() => {
-    if (!expanded) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const handleKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setExpanded(false);
-    };
-    document.addEventListener("keydown", handleKey);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKey);
-    };
-  }, [expanded]);
+  const dialogRef = useDialogFocus(expanded, () => setExpanded(false));
 
   useEffect(
     () => () => {
@@ -193,10 +181,12 @@ export default function PersonalCard() {
           }}
         >
           <div
+            ref={dialogRef}
             className="expanded-card-wrap"
             role="dialog"
             aria-modal="true"
             aria-label="Expanded personal card"
+            tabIndex={-1}
           >
             {renderCard(true)}
             <div

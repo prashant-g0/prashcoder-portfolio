@@ -5,10 +5,11 @@ import {
   FaWhatsapp,
   FaYoutube,
   FaRegEnvelope,
+  FaGithub,
 } from "react-icons/fa";
 import { contact } from "@/data/prash/about";
 
-const icons = { FaLinkedin, FaInstagram, FaYoutube, FaWhatsapp, FaRegEnvelope };
+const icons = { FaLinkedin, FaInstagram, FaYoutube, FaWhatsapp, FaRegEnvelope, FaGithub };
 
 export default function SocialLinks({
   compact = false,
