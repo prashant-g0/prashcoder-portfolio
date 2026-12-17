@@ -2,13 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { useState } from "react";
 import { projects, type Projects } from "@/data/prash/projects";
 import { getLatestProjects } from "@/data/prash/selectors";
+import { contact } from "@/data/prash/about";
 import Modal from "@/components/UI/Modal";
 import Reveal from "@/components/UI/Reveal";
+import styles from "./project-search.module.css";
 
 export default function ProjectShowcase({
   preview = false,
@@ -19,10 +21,31 @@ export default function ProjectShowcase({
     ? getLatestProjects(projects)
     : [...projects].sort((a, b) => b.id - a.id);
   const [selected, setSelected] = useState<Projects | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   if (!source.length) return null;
   const featured = source[0];
   const remaining = source.slice(1);
+  const searchTerms = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matchingProjects = searchTerms.length
+    ? source.filter((project) => {
+        const searchableText = [
+          project.title,
+          project.description,
+          ...project.contributions,
+          ...project.technologiesUsed,
+          ...(project.tags ?? []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        return searchTerms.some((term) => searchableText.includes(term));
+      })
+    : [];
+  const showSearchResults = !preview && searchQuery.trim().length > 0;
+  const mailSubject = encodeURIComponent("A suggestion for your portfolio");
+  const mailBody = encodeURIComponent(
+    "Hi Prashant,\n\nI have an idea, feature, or addition to suggest:\n\n",
+  );
 
   return (
     <section id="projects" className="section-shell">
@@ -35,6 +58,71 @@ export default function ProjectShowcase({
           </p>
         </div>
       </Reveal>
+
+      {!preview ? (
+        <div className={styles.searchRegion}>
+          <div className={styles.searchControl}>
+            <Search className={styles.searchIcon} size={18} aria-hidden="true" />
+            <input
+              className={styles.searchInput}
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search projects, technologies, or tags"
+              aria-label="Search projects by title, description, technology, or tag"
+              autoComplete="off"
+            />
+          </div>
+
+          {showSearchResults ? (
+            <div className={styles.searchDropdown} id="project-search-results">
+              {matchingProjects.length ? (
+                <>
+                  <p className={styles.searchStatus} aria-live="polite">
+                    {matchingProjects.length} {matchingProjects.length === 1 ? "project" : "projects"} found
+                  </p>
+                  <ul className={styles.searchResults}>
+                    {matchingProjects.map((project) => (
+                      <li key={project.id}>
+                        <button
+                          className={styles.searchResult}
+                          type="button"
+                          onClick={() => setSelected(project)}
+                          aria-haspopup="dialog"
+                        >
+                          <span className={styles.resultCopy}>
+                            <strong>{project.title}</strong>
+                            <span>{project.description}</span>
+                            <small>
+                              {project.year} · {project.technologiesUsed.slice(0, 4).join(" · ")}
+                            </small>
+                          </span>
+                          <ArrowUpRight size={17} aria-hidden="true" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <div className={styles.emptySearch} role="status">
+                  <p className={styles.emptyEyebrow}>Nothing here yet</p>
+                  <h3>No project matches that search.</h3>
+                  <p>
+                    Have an idea, feature, or addition you would like to see? I would love to hear it.
+                  </p>
+                  <a
+                    className={styles.mailButton}
+                    href={`mailto:${contact.email}?subject=${mailSubject}&body=${mailBody}`}
+                  >
+                    Mail Me <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                  <small>Tell me what you would like to see next.</small>
+                </div>
+              )}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
       <Reveal mode="left">
         <article className="featured-project project-open">
