@@ -23,6 +23,8 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://prashg0.vercel.app"),
+
   title: "Prashant Gupta | Software Developer & Builder",
   description:
     "I'm Prashant Gupta, a software developer building full-stack applications, backend systems, and practical AI-powered experiences. Explore my projects, experience, and work.",
