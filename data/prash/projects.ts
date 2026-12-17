@@ -3,6 +3,7 @@ export interface Projects {
   slug: string;
   year: string;
   title: string;
+  tags?: string[];
   role: string;
   links: {
     github?: string;
@@ -21,6 +22,7 @@ export const projects: Projects[] = [
     slug: "url-shortener",
     year: "2026",
     title: "Urllio - URL Shortener",
+    tags: ["URL shortener", "Link analytics", "QR codes"],
     description:
       "Shorten, manage, and track your links with urll.io, a fast and simple URL shortener with analytics and QR codes.",
     role: "Full-Stack Developer",
@@ -57,6 +59,7 @@ export const projects: Projects[] = [
     slug: "blush-messaging-app",
     year: "2026",
     title: "Blush Messaging App",
+    tags: ["Secure messaging", "Anonymous", "Ephemeral messages"],
     description:
       "Blush is a secure space for unsaid words. Send a private message that vanishes after one read, or post an anonymous secret to the public wall -created for moments meant to be felt, not stored.",
     role: "Full-Stack Developer",
@@ -88,6 +91,7 @@ export const projects: Projects[] = [
     slug: "ml-model-breast-cancer-detection",
     year: "2025",
     title: "Breast Cancer Detection ML Model",
+    tags: ["Machine learning", "Medical prediction", "PDF extraction"],
     description:
       "A machine learning-based web app that predicts whether a breast tumor is Benign or Malignant using 29 medical features. Users can input data manually or upload a PDF report for automatic feature extraction. Built with Flask, Bootstrap, and PyMuPDF.",
     role: "Machine Learning Developer",
@@ -122,6 +126,7 @@ export const projects: Projects[] = [
     slug: "ml-model-crush-predictor",
     year: "2025",
     title: "Human Likeliness Prediction ML Model",
+    tags: ["Machine learning", "Behavior prediction", "Streamlit"],
     description:
       "A fun, lightweight machine learning web app that predicts the likelihood that your crush likes you back based on 10 behavioral inputs. This project is built using Streamlit, making it super easy to run and deploy.",
     role: "Machine Learning Developer",
@@ -157,6 +162,7 @@ export const projects: Projects[] = [
     slug: "pdf-management-system",
     year: "2024",
     title: "PDF Management System",
+    tags: ["PDF conversion", "Document management", "File conversion"],
     description:
       "A Python-based PDF manager that handles tasks like PDF to DOCX conversion, PDF to image, and more. Simple, efficient, and easy to use.",
     role: "Lead Developer",
@@ -186,6 +192,7 @@ export const projects: Projects[] = [
     slug: "canteen-management-system",
     year: "2024",
     title: "Canteen Management System",
+    tags: ["Canteen", "QR billing", "UPI payment verification"],
     description:
       "This is a canteen website build using HTML, CSS, JS and External APIs. This website serves security in payment system and great user experience.",
     role: "Frontend Developer",

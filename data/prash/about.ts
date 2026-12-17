@@ -20,6 +20,12 @@ export const contact = {
       color: "#0A66C2",
     },
     {
+      label: "GitHub",
+      href: "https://github.com/prashantg0",
+      icon: "FaGithub",
+      color: "#333",
+    },
+    {
       label: "Instagram",
       href: "https://www.instagram.com/prash.coder",
       icon: "FaInstagram",
@@ -72,7 +78,7 @@ export const education = [
     ],
     StartYear: 2023,
     EndYear: 2027,
-    Grade: "8.33 CGPA",
+    Grade: "8.4 CGPA",
     Location: "Pune, Maharashtra, India",
   },
   {
@@ -94,6 +100,7 @@ export const achievements = [
     id: 3,
     position: "Finalist",
     eventTitle: "Smart India Hackathon'25",
+    year: 2025,
     issuer:
       "Ministry of Education, Government of India / Smart India Hackathon",
     description:
@@ -109,6 +116,7 @@ export const achievements = [
     id: 2,
     position: "Subject Topper (C programming)",
     eventTitle: "Orientation Program'24",
+    year: 2024,
     issuer: "Pimpri Chinchwad University",
     description:
       "Earned the 'Subject Topper' distinction in C Programming by securing the top rank in a rigorous curriculum covering foundational computer science concepts and algorithmic problem-solving.",
@@ -120,6 +128,7 @@ export const achievements = [
     id: 1,
     position: "Runner-up",
     eventTitle: "Project Expo'24",
+    year: 2024,
     issuer: "Pimpri Chinchwad University",
     description:
       "Developed Bhojnalaya, a web application that prevents UPI payment screenshot fraud by generating a unique QR-coded digital bill upon verified payment, embedding order details, payment status, and a unique ID",
