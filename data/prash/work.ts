@@ -19,7 +19,7 @@ export const workExperiences: WorkExperience[] = [
     slug: "software-development-intern",
     orgName: "Piana IT Solutions",
     role: "Software Development Intern",
-    isCurrent: true,
+    isCurrent: false,
     workType: "Internship",
     startYear: "2026",
     startMonth: "September",
