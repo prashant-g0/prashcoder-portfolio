@@ -2,7 +2,7 @@ export const contact = {
   name: "Prashant Gupta",
   email: "mail.prashantg0@gmail.com",
   resumeLink:
-    "https://drive.google.com/drive/folders/11loEWFkIxwZLCfBI8FX420KHb0Zn3al0?usp=drive_link",
+    "https://drive.google.com/file/d/1GPTSzo4zNsTONr5fZWmgTwBFFKqjML7F/view?usp=drive_link",
   location: {
     city: "Mumbai",
     state: "Maharashtra",
