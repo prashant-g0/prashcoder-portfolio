@@ -23,8 +23,8 @@ export const workExperiences: WorkExperience[] = [
     workType: "Internship",
     startYear: "2026",
     startMonth: "September",
-    endMonth: "",
-    endYear: "",
+    endMonth: "December",
+    endYear: "2026",
     technologiesUsed: [
       "PHP",
       "CodeIgniter 4",
