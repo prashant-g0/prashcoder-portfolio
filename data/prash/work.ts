@@ -22,7 +22,7 @@ export const workExperiences: WorkExperience[] = [
     isCurrent: false,
     workType: "Internship",
     startYear: "2026",
-    startMonth: "September",
+    startMonth: "June",
     endMonth: "December",
     endYear: "2026",
     technologiesUsed: [
